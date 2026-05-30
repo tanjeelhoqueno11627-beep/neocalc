@@ -18,7 +18,14 @@ module.exports = (req, res) => {
     }
 
     if (req.method === 'POST') {
-        const entry = req.body;
+        let entry = req.body;
+        if (typeof entry === 'string') {
+            try {
+                entry = JSON.parse(entry);
+            } catch (e) {
+                return res.status(400).json({ error: 'Invalid JSON body' });
+            }
+        }
         if (!entry || !entry.expression || !entry.result) {
             return res.status(400).json({ error: 'Invalid calculation entry' });
         }
