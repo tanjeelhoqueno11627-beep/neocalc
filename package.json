@@ -1,0 +1,10 @@
+{
+  "name": "node-calculator",
+  "version": "1.0.0",
+  "description": "A beautiful web-based calculator powered by native Node.js.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {}
+}

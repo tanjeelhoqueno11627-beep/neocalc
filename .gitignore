@@ -1,0 +1,9 @@
+# Dependency directories
+node_modules/
+
+# Local databases/state
+history.json
+
+# OS files
+.DS_Store
+Thumbs.db

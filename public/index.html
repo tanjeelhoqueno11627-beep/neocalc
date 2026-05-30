@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoCalc - Premium Node.js Calculator</title>
+    <link rel="stylesheet" href="index.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-decorations">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+    </div>
+    
+    <div class="app-container">
+        <!-- Main Calculator Card -->
+        <main class="calculator-card">
+            <!-- Header with theme toggle and history toggle -->
+            <header class="calc-header">
+                <div class="logo">
+                    <span class="logo-accent">Neo</span>Calc
+                </div>
+                <div class="header-actions">
+                    <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                        <svg class="moon-icon hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    </button>
+                    <button id="history-toggle" class="icon-btn" aria-label="Toggle History">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/></svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Calculator Display -->
+            <section class="calc-display">
+                <div class="expression" id="expr-display"></div>
+                <div class="current-value" id="current-display">0</div>
+            </section>
+
+            <!-- Calculator Keypad -->
+            <section class="calc-keypad">
+                <!-- Row 1: Actions -->
+                <button class="key action-key" data-action="clear" id="key-clear">C</button>
+                <button class="key action-key" data-action="backspace" id="key-backspace">⌫</button>
+                <button class="key action-key" data-action="negate" id="key-negate">±</button>
+                <button class="key operator-key" data-val="/" id="key-divide">÷</button>
+
+                <!-- Row 2: Scientific/Extra Functions -->
+                <button class="key func-key" data-val="^" id="key-power">xʸ</button>
+                <button class="key func-key" data-action="sqrt" id="key-sqrt">√</button>
+                <button class="key func-key" data-val="sin(" id="key-sin">sin</button>
+                <button class="key func-key" data-val="cos(" id="key-cos">cos</button>
+
+                <!-- Row 3: Numbers & Basic Math -->
+                <button class="key num-key" data-val="7" id="key-7">7</button>
+                <button class="key num-key" data-val="8" id="key-8">8</button>
+                <button class="key num-key" data-val="9" id="key-9">9</button>
+                <button class="key operator-key" data-val="*" id="key-multiply">×</button>
+
+                <!-- Row 4: Numbers & Basic Math -->
+                <button class="key num-key" data-val="4" id="key-4">4</button>
+                <button class="key num-key" data-val="5" id="key-5">5</button>
+                <button class="key num-key" data-val="6" id="key-6">6</button>
+                <button class="key operator-key" data-val="-" id="key-subtract">-</button>
+
+                <!-- Row 5: Numbers & Basic Math -->
+                <button class="key num-key" data-val="1" id="key-1">1</button>
+                <button class="key num-key" data-val="2" id="key-2">2</button>
+                <button class="key num-key" data-val="3" id="key-3">3</button>
+                <button class="key operator-key" data-val="+" id="key-add">+</button>
+
+                <!-- Row 6: Floating Point, Zero, Equals -->
+                <button class="key func-key" data-val="pi" id="key-pi">π</button>
+                <button class="key num-key" data-val="0" id="key-0">0</button>
+                <button class="key num-key" data-val="." id="key-decimal">.</button>
+                <button class="key equals-key" data-action="equals" id="key-equals">=</button>
+            </section>
+        </main>
+
+        <!-- History Drawer -->
+        <aside class="history-drawer" id="history-drawer">
+            <div class="drawer-header">
+                <h3>Calculation History</h3>
+                <button id="clear-history-btn" class="text-btn">Clear All</button>
+            </div>
+            <div class="history-list" id="history-list">
+                <!-- Log entries will be added dynamically -->
+                <div class="no-history">No history yet</div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
